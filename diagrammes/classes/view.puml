@@ -1,0 +1,50 @@
+@startuml
+interface ISpriteStore {
+~ {static} int DEFAULT_SPRITE_SIZE
+~ {static} int DEFAULT_FRAME_RATE
+~ Sprite getSprite(String)
+~ Sprite getSprite(String)
+~ Sprite getSprite(int,String)
+~ Sprite getSprite(List<String>)
+~ Sprite getSprite(int,List<String>)
+~ int getSpriteSize()
+}
+
+
+abstract class Sprite {
+- ObjectBinding<Image> imageProperty
++ int getWidth()
++ int getHeight()
++ ObjectBinding<Image> imageProperty()
++ {abstract}void destroy()
+}
+
+
+class StaticSprite {
++ {static} Sprite newInstance(Image)
++ void destroy()
+}
+
+class SpriteStore {
+- Map<String,Sprite> spriteCache
+- {static} ISpriteStore instance
++ {static} ISpriteStore getInstance()
++ Sprite getSprite(String)
++ Sprite getSprite(int,List<String>)
+- Image loadImage(String)
+}
+
+
+class AnimatedSprite {
+- Timeline timeline
++ {static} Sprite newInstance(ObservableList<Image>,int)
++ void destroy()
+}
+
+
+
+
+Sprite <|-- StaticSprite
+ISpriteStore <|.. SpriteStore
+Sprite <|-- AnimatedSprite
+@enduml

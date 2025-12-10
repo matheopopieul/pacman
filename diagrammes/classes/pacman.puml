@@ -1,0 +1,38 @@
+@startuml
+title Diagramme de classe – Pacman (vue globale)
+
+skinparam packageStyle rectangle
+skinparam hyperlinkColor blue
+skinparam defaultTextAlignment center
+
+
+package "pacman" {
+
+    class PacmanApplication {
+    }
+
+    class PacmanGame {
+    }
+
+    package "controller" as controller_pkg {
+        class "Controller" as CTRL_LINK [[controller.puml]]
+    }
+
+    package "model" as model_pkg {
+        class "Model" as MODEL_LINK [[model.puml]]
+    }
+
+    package "view" as view_pkg {
+        class "View" as VIEW_LINK [[view.puml]]
+    }
+
+}
+
+PacmanApplication --> PacmanGame : démarre
+
+PacmanGame --> controller_pkg : utilise
+PacmanGame --> model_pkg : utilise
+PacmanGame --> view_pkg : utilise
+
+
+@enduml
