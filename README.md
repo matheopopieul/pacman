@@ -30,10 +30,6 @@ hide empty members
 
 title Diagramme de classe – Pacman 
 
-skinparam packageStyle rectangle
-skinparam hyperlinkColor blue
-skinparam defaultTextAlignment center
-
 package "pacman" {
 
     class PacmanApplication {
