@@ -357,22 +357,22 @@ PacmanController o-- "1" PacmanGame
 
 ### Jalon n°4 - TP n°6
 
-| Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s) |
-|------------------------------------------------------|------------------------|------------|-----------|
-| Définition d'un seul `SpriteStore`                   | Singleton              | oui        | Membre 4  |
-| Définition d'une seule instance quand c'est possible | Singleton              | oui        | Membre 4  |
-| Ajout des bonus de vitesse sur Pac-Man               | Decorator              | oui        | Membre 1  |
-| Ajout des bonus de vitesse sur les fantômes          |                        |            |           |
-| Ajout des bonus de score                             |                        |            |           |
-| Ajout des bonus multiples                            |                        |            |           |
-| Gestion des différents niveaux                       |                        |            |           |
+| Fonctionnalité                                       | Patron de Conception ? | Terminée ? | Auteur(s)            |
+|------------------------------------------------------|------------------------|------------|----------------------|
+| Définition d'un seul `SpriteStore`                   | Singleton              | oui        | Membre 4             |
+| Définition d'une seule instance quand c'est possible | Singleton              | oui        | Membre 4             |
+| Ajout des bonus de vitesse sur Pac-Man               | Decorator              | oui        | Membre 1             |
+| Ajout des bonus de vitesse sur les fantômes          | Stratégie              | oui        | Membre 2             |
+| Ajout des bonus de score                             | Stratégie              | oui        | Membre 2             |
+| Ajout des bonus multiples                            | Stratégie              | oui        | Memebre 2            |
+| Gestion des différents niveaux                       | Stratégie              | oui        | Memebre 3 & Membre 4 |
 
 
 ### Jalon n°5 - TP n°7
 
 | Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s) |
-| ------------------------------------------ |------------------------|------------|-----------|
-| Correction des avertissements              | Aucun                  | oui        | Membre 1  |
-| Correction des défauts sur *SonarQube*     | Aucun                  | oui        | Membre 1  |
-| Rangement des classes en paquetages        |                        |            |           |
-| Modularisation du projet                   |                        |            |           |
+| ------------------------------------------ |------------------------|------------|----------|
+| Correction des avertissements              | Aucun                  | oui        | Membre 1 |
+| Correction des défauts sur *SonarQube*     | Aucun                  | oui        | Membre 1 |
+| Rangement des classes en paquetages        | Aucun                  | oui        | Membre 4 |
+| Modularisation du projet                   | Aucun                  | oui        | Membre 3 |
