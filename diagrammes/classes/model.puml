@@ -1,0 +1,126 @@
+@startuml
+
+interface IAnimated {
+~ int getWidth()
+~ int getHeight()
+~ void setX(double)
+~ int getX()
+~ DoubleProperty xProperty()
+~ void setY(double)
+~ int getY()
+~ DoubleProperty yProperty()
+~ void setRotate(double)
+~ double getRotate()
+~ DoubleProperty rotateProperty()
+~ void setHorizontalSpeed(double)
+~ double getHorizontalSpeed()
+~ void setVerticalSpeed(double)
+~ double getVerticalSpeed()
+~ void setSprite(Sprite)
+~ Sprite getSprite()
+~ ObjectProperty<Sprite> spriteProperty()
+~ ObjectProperty<Image> imageProperty()
+~ void setDestroyed(boolean)
+~ boolean isDestroyed()
+~ BooleanProperty destroyedProperty()
+~ void onCreation()
+~ void onSpawn()
+~ boolean onStep(long)
+~ boolean isCollidingWith(IAnimated)
+~ void onCollisionWith(IAnimated)
+~ void onCollisionWith(PacMan)
+~ void onCollisionWith(Ghost)
+~ void onCollisionWith(PacGum)
+~ boolean isAlignedWithGrid(int)
+~ void alignToGrid()
+~ void onDespawn()
+~ void onDestruction()
+~ IAnimated self()
+}
+
+class GameAnimation {
+- List<IAnimated> movingObjects
+- List<IAnimated> animatedObjects
+- long previousTimestamp
++ void start()
++ void handle(long)
+- void updateObjects(long)
+- void checkCollisions()
+}
+
+
+
+interface IPacmanController {
+~ void setGame(PacmanGame)
+~ void prepare(GameMap)
+~ void bindScore(IntegerExpression)
+~ void bindLife(IntegerExpression)
+~ void addAnimated(IAnimated)
+~ void gameOver(String)
+~ void reset()
+}
+
+class PacmanGame {
++ {static} Random RANDOM
++ {static} int DEFAULT_SPEED
+- int width
+- int height
+- ISpriteStore spriteStore
+- GameMap gameMap
+- PacMan player
+- int nbGhosts
+- int nbGums
+- List<IAnimated> movingObjects
+- List<IAnimated> animatedObjects
+- AnimationTimer animation
+- IPacmanController controller
+- IMap map
+- int scoreMultiplier
++ int getScoreMultiplier()
++ void setScoreMultiplier(int)
++ void setController(IPacmanController)
++ ISpriteStore getSpriteStore()
++ int getWidth()
++ int getHeight()
++ void prepare()
+- GameMap createMap()
++ void setMap(IMap)
++ void start()
+- void createAnimated()
+- boolean isInZone(IAnimated,IAnimated,int)
+- void initStatistics()
+- void spawnAnimated(IAnimated)
+- void spawnAnimated(IAnimated,int,int)
++ void moveUp()
++ void moveRight()
++ void moveDown()
++ void moveLeft()
++ void stopMoving()
++ Cell getCellOf(IAnimated)
++ Cell getCellAt(int,int)
++ void addMoving(IAnimated)
++ void addAnimated(IAnimated)
++ void removeAnimated(IAnimated)
+- void clearAnimated()
++ void respawnFantome()
++ void pacGumEaten(IAnimated)
++ void megaPacGumEaten()
++ void playerIsDead()
+- void gameOver(String)
++ GameMap getGameMap()
++ PacMan getPlayer()
++ List<IAnimated> getMovingObjects()
++ void slowDownGhosts(double)
++ void openDoor(int,int)
+}
+
+
+package "bonus" as bonus_pkg {
+        class "Bonus" as CTRL_LINK [[bonus.puml]]
+    }
+
+    package "map" as map_pkg {
+        class "Map" as MODEL_LINK [[maps.puml]]
+    }
+
+@enduml

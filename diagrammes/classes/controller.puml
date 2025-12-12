@@ -1,0 +1,27 @@
+@startuml
+class PacmanController {
+- PacmanGame game
+- Stage stage
+- GridPane backgroundPane
+- Pane animatedPane
+- Label message
+- Label score
+- Label life
+- boolean started
++ void setGame(PacmanGame)
++ void setStage(Stage)
+- void addKeyListeners()
++ void prepare(GameMap)
+- void createBackground(GameMap)
++ void bindScore(IntegerExpression)
++ void bindLife(IntegerExpression)
++ void addAnimated(IAnimated)
++ void gameOver(String)
++ void reset()
+}
+
+
+
+
+IPacmanController <|.. PacmanController
+@enduml
