@@ -2,8 +2,6 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
-import fr.univartois.dpprocessor.designpatterns.state.StateDesignPattern;
-import fr.univartois.dpprocessor.designpatterns.state.StateParticipant;
 
 import java.util.Timer;
 import java.util.TimerTask;
