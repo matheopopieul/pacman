@@ -22,7 +22,7 @@ dependencies {
 
 application {
     // nom du module si tu as un module-info.java :
-     mainModule = 'fr.univartois.butinfo.r304.pacman'
+    mainModule = 'fr.univartois.butinfo.r304.pacman'
     mainClass = 'fr.univartois.butinfo.r304.pacman.PacmanApplication'
 }
 
