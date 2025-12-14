@@ -7,14 +7,11 @@ import fr.univartois.butinfo.r304.pacman.model.map.Wall;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
-import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
-import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 
 /*
 le labyrinth sera genera à partir Carte
 Carte est un générateur de Cell pour GameMap
  */
-@StrategyDesignPattern(strategy = IMap.class, participant = StrategyParticipant.IMPLEMENTATION)
 public class Map implements IMap {
 
     public Map() {}
