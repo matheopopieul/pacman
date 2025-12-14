@@ -2,12 +2,9 @@ package fr.univartois.butinfo.r304.pacman.model.animated.deplacements;
 
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.model.animated.Ghost;
-import fr.univartois.dpprocessor.designpatterns.strategy.StrategyDesignPattern;
-import fr.univartois.dpprocessor.designpatterns.strategy.StrategyParticipant;
 
 import java.util.Random;
 
-@StrategyDesignPattern(strategy = IMovementStrategy.class, participant = StrategyParticipant.IMPLEMENTATION)
 public class RandomMovement implements IMovementStrategy {
 
     private static final double SPEED = PacmanGame.DEFAULT_SPEED*0.85;

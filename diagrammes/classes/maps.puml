@@ -1,0 +1,144 @@
+@startuml
+class LevelHardFactory {
+- IMap[] map
+- Random random
++ IMap chooseMap()
++ String getLevelName()
++ IMap[] getAllMap()
++ String toString()
+}
+
+
+class Wall {
+- Sprite sprite
++ Sprite getSprite()
+}
+
+
+interface IMap {
+~ GameMap createMap(int,int)
+~ IMap getInstance()
+}
+
+class LevelMediumFactory {
+- IMap[] map
+- Random random
++ IMap chooseMap()
++ String getLevelName()
++ IMap[] getAllMap()
++ String toString()
+}
+
+
+class Map_5 {
+- Random random
++ GameMap createMap(int,int)
+- void addInternWall(GameMap,int,int)
+- void deleteDeadEnds(GameMap,Sprite,int,int)
+}
+
+
+class Map_2 {
++ GameMap createMap(int,int)
+- void addInternWall(GameMap,int,int)
+}
+
+class Cell {
+- int row
+- int column
+- ObjectProperty<Sprite> spriteProperty
+- ObjectProperty<Wall> wallProperty
+- ObjectProperty<Image> imageProperty
++ int getRow()
++ int getColumn()
++ int getWidth()
++ int getHeight()
++ boolean isEmpty()
++ Sprite getSprite()
++ ObjectProperty<Sprite> spriteProperty()
++ Wall getWall()
++ ObjectProperty<Wall> wallProperty()
++ ObjectProperty<Image> imageProperty()
++ void replaceBy(Cell)
++ boolean equals(Object)
++ int hashCode()
+}
+
+
+interface ILevelFactory {
+~ IMap chooseMap()
+~ String getLevelName()
+~ IMap[] getAllMap()
+}
+
+class EasyMap {
++ GameMap createMap(int,int)
+- void addInternWall(GameMap,int,int)
+}
+
+class Map {
++ GameMap createMap(int,int)
+}
+
+class Map_4 {
++ GameMap createMap(int,int)
+- void addInternWall(GameMap,int,int)
+}
+
+class GameMap {
+- int height
+- int width
+- Cell[][] cells
+- void init()
++ int getHeight()
++ int getWidth()
++ boolean isOnMap(int,int)
++ Cell getAt(int,int)
++ void setAt(int,int,Cell)
++ List<Cell> getEmptyCells()
+}
+
+
+class LevelEasyFactory {
+- IMap[] map
+- Random random
++ IMap chooseMap()
++ String getLevelName()
++ IMap[] getAllMap()
++ String toString()
+}
+
+
+class ChooseRandomMap {
+- List<ILevelFactory> factoriesMaps
+- int score
+- int SCORE_PASSAGE_LEVEL
+- int SCORE_WIN_MAP
+- IMap actualMap
+- {static} ChooseRandomMap instance
++ {static} ChooseRandomMap getInstance()
++ IMap chooseMap()
++ void incrementScore()
++ void decrementScore()
++ IMap getActualMap()
+}
+
+
+class Map_3 {
++ GameMap createMap(int,int)
+- void generateCompleteLabyrinth(GameMap,int,int)
+- void openArea(GameMap,int,int,int,int,Sprite)
+}
+
+
+
+ILevelFactory <|.. LevelHardFactory
+ILevelFactory <|.. LevelMediumFactory
+Map <|-- Map_5
+Map <|-- Map_2
+Map <|-- EasyMap
+IMap <|.. Map
+Map <|-- Map_4
+ILevelFactory <|.. LevelEasyFactory
+Map <|-- Map_3
+@enduml

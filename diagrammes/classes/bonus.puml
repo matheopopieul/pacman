@@ -1,0 +1,66 @@
+@startuml
+class ScoreMultiplierEffect {
+- int multiplier
++ void apply(PacMan)
+}
+
+
+class InvincibilityEffect {
++ void apply(PacMan)
+}
+
+class Bonus {
+- BonusEffectStrategy effect
+- long duration
+- PacmanGame game
++ void onCollisionWith(PacMan)
++ void onCollisionWith(Ghost)
++ void onCollisionWith(PacGum)
++ void onCollisionWith(IAnimated)
++ void applyTo(PacMan)
+}
+
+
+class GhostSlowEffect {
+- double factor
++ void apply(PacMan)
+}
+
+
+class SpeedBoostEffect {
++ void apply(PacMan)
+}
+
+interface BonusEffectStrategy {
+~ void apply(PacMan)
+}
+
+class OpenDoorEffect {
+- int row
+- int column
++ void apply(PacMan)
+}
+
+
+class SuperBonus {
+- GhostSlowEffect ghostSlowEffect
+- ScoreMultiplierEffect scoreMultiplierEffect
++ void apply(PacMan)
+}
+
+
+interface IBonus {
+~ void applyTo(PacMan)
+}
+
+
+
+BonusEffectStrategy <|.. ScoreMultiplierEffect
+BonusEffectStrategy <|.. InvincibilityEffect
+IBonus <|.. Bonus
+AbstractAnimated <|-- Bonus
+BonusEffectStrategy <|.. GhostSlowEffect
+BonusEffectStrategy <|.. SpeedBoostEffect
+BonusEffectStrategy <|.. OpenDoorEffect
+BonusEffectStrategy <|.. SuperBonus
+@enduml
